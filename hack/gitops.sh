@@ -31,6 +31,15 @@ echo "pushed $(git rev-parse --short "$rev")"
 log "argo cd ${ARGOCD_CHART}"
 helm repo add --force-update argo https://argoproj.github.io/argo-helm >/dev/null
 helm repo update argo >/dev/null
+# Preload Redis: ECR Public rate-limits CI runners, so retry, then fall back to mirror.gcr.io.
+redis=$(helm template argocd argo/argo-cd --version "${ARGOCD_CHART}" -f gitops/argocd-values.yaml | awk '/image: .*redis/ && !n++ {print $2}')
+pull() { for i in 1 2 3; do docker pull -q "$1" >/dev/null && return; sleep $((i * 5)); done; return 1; }
+if ! pull "$redis"; then
+  mirror="mirror.gcr.io/library/${redis##*/library/}"
+  pull "$mirror"
+  docker tag "$mirror" "$redis"
+fi
+kind load docker-image --name "${KIND_CLUSTER:-gantry}" "$redis"
 helm upgrade --install argocd argo/argo-cd --version "${ARGOCD_CHART}" \
   -n argocd --create-namespace -f gitops/argocd-values.yaml --wait --timeout 6m
 
