@@ -39,7 +39,10 @@ if ! pull "$redis"; then
   pull "$mirror"
   docker tag "$mirror" "$redis"
 fi
-kind load docker-image --name "${KIND_CLUSTER:-gantry}" "$redis"
+# Not `kind load`: its --all-platforms import fails on multi-arch images from Docker's containerd store.
+for node in $(kind get nodes --name "${KIND_CLUSTER:-gantry}"); do
+  docker save "$redis" | docker exec -i "$node" ctr -n k8s.io images import --digests --snapshotter=overlayfs - >/dev/null
+done
 helm upgrade --install argocd argo/argo-cd --version "${ARGOCD_CHART}" \
   -n argocd --create-namespace -f gitops/argocd-values.yaml --wait --timeout 6m
 
