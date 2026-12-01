@@ -31,20 +31,24 @@ echo "pushed $(git rev-parse --short "$rev")"
 log "argo cd ${ARGOCD_CHART}"
 helm repo add --force-update argo https://argoproj.github.io/argo-helm >/dev/null
 helm repo update argo >/dev/null
+retry() { for i in 1 2 3; do "$@" && return; sleep $((i * 5)); done; return 1; }
+charts=$(mktemp -d)
+retry helm pull argo/argo-cd --version "${ARGOCD_CHART}" -d "$charts"
+chart="$charts/argo-cd-${ARGOCD_CHART}.tgz"
 # Preload Redis: ECR Public rate-limits CI runners, so retry, then fall back to mirror.gcr.io.
-redis=$(helm template argocd argo/argo-cd --version "${ARGOCD_CHART}" -f gitops/argocd-values.yaml | awk '/image: .*redis/ && !n++ {print $2}')
-pull() { for i in 1 2 3; do docker pull -q "$1" >/dev/null && return; sleep $((i * 5)); done; return 1; }
-if ! pull "$redis"; then
+redis=$(helm template argocd "$chart" -f gitops/argocd-values.yaml | awk '/image: .*redis/ && !n++ {print $2}')
+if ! retry docker pull -q "$redis" >/dev/null; then
   mirror="mirror.gcr.io/library/${redis##*/library/}"
-  pull "$mirror"
+  retry docker pull -q "$mirror" >/dev/null
   docker tag "$mirror" "$redis"
 fi
 # Not `kind load`: its --all-platforms import fails on multi-arch images from Docker's containerd store.
 for node in $(kind get nodes --name "${KIND_CLUSTER:-gantry}"); do
   docker save "$redis" | docker exec -i "$node" ctr -n k8s.io images import --digests --snapshotter=overlayfs - >/dev/null
 done
-helm upgrade --install argocd argo/argo-cd --version "${ARGOCD_CHART}" \
+helm upgrade --install argocd "$chart" \
   -n argocd --create-namespace -f gitops/argocd-values.yaml --wait --timeout 6m
+rm -rf "$charts"
 
 log "app of apps"
 kubectl apply -f gitops/root.yaml
