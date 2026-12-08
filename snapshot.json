@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-07T13:48:53Z",
+  "generatedAt": "2026-12-08T14:44:35Z",
   "commit": "e04f42e4063391742f9daf31b8c0088e8388ef5f",
-  "runUrl": "https://github.com/georgitinchev/gantry/actions/runs/47832512278",
-  "bootstrapSeconds": 103,
+  "runUrl": "https://github.com/georgitinchev/gantry/actions/runs/48082687046",
+  "bootstrapSeconds": 97,
   "versions": {
     "kubernetes": "v1.37.0",
     "crossplane": "2.4.3",
@@ -52,7 +52,7 @@
       "status": "pass"
     },
     {
-      "name": "VM ip 10.40.1.10 is inside its environment's network 10.40.1.0/24",
+      "name": "VM ip 10.40.0.10 is inside its environment's network 10.40.0.0/24",
       "status": "pass"
     },
     {
@@ -83,7 +83,7 @@
       "name": "Git commit to a request goes live",
       "alert": null,
       "status": "pass",
-      "seconds": 21,
+      "seconds": 35,
       "note": "Argo CD synced it and Crossplane opened search-dev to the gateway"
     },
     {
@@ -104,21 +104,21 @@
       "name": "Crash-looping container raises an alert",
       "alert": "GantryTenantPodCrashLooping",
       "status": "pass",
-      "seconds": 98,
+      "seconds": 97,
       "note": "firing"
     },
     {
       "name": "Database blocked by quota raises an alert",
       "alert": "GantryCompositeNotReady",
       "status": "pass",
-      "seconds": 132,
+      "seconds": 137,
       "note": "firing"
     },
     {
       "name": "Blocked database recovers once quota frees up",
       "alert": null,
       "status": "pass",
-      "seconds": 76,
+      "seconds": 71,
       "note": "became Ready without intervention"
     }
   ],
@@ -127,31 +127,31 @@
       "name": "gantry",
       "sync": "Synced",
       "health": "Healthy",
-      "revision": "8bd4d69"
+      "revision": "abda8ca"
     },
     {
       "name": "platform-apis",
       "sync": "Synced",
       "health": "Healthy",
-      "revision": "8bd4d69"
+      "revision": "abda8ca"
     },
     {
       "name": "policies",
       "sync": "Synced",
       "health": "Healthy",
-      "revision": "8bd4d69"
+      "revision": "abda8ca"
     },
     {
       "name": "tenant-checkout",
       "sync": "Synced",
       "health": "Healthy",
-      "revision": "8bd4d69"
+      "revision": "abda8ca"
     },
     {
       "name": "tenant-search",
       "sync": "Synced",
       "health": "Healthy",
-      "revision": "8bd4d69"
+      "revision": "abda8ca"
     }
   ],
   "resources": [
@@ -161,7 +161,7 @@
       "namespace": null,
       "ready": true,
       "synced": true,
-      "created": "2026-12-07T13:41:28Z",
+      "created": "2026-12-08T14:37:14Z",
       "spec": {
         "crossplane": {
           "compositionRef": {
@@ -237,7 +237,7 @@
       "status": {
         "namespace": "checkout-dev",
         "network": {
-          "cidr": "10.40.1.0/24"
+          "cidr": "10.40.0.0/24"
         },
         "quota": {
           "cpu": "2",
@@ -290,7 +290,7 @@
       "namespace": null,
       "ready": true,
       "synced": true,
-      "created": "2026-12-07T13:41:28Z",
+      "created": "2026-12-08T14:37:14Z",
       "spec": {
         "crossplane": {
           "compositionRef": {
@@ -357,7 +357,7 @@
       "status": {
         "namespace": "search-dev",
         "network": {
-          "cidr": "10.40.0.0/24"
+          "cidr": "10.40.1.0/24"
         },
         "quota": {
           "cpu": "4",
@@ -406,7 +406,7 @@
       "namespace": "checkout-dev",
       "ready": true,
       "synced": true,
-      "created": "2026-12-07T13:43:29Z",
+      "created": "2026-12-08T14:37:35Z",
       "spec": {
         "crossplane": {
           "compositionRef": {
@@ -456,7 +456,7 @@
       "namespace": "checkout-dev",
       "ready": true,
       "synced": true,
-      "created": "2026-12-07T13:43:29Z",
+      "created": "2026-12-08T14:37:35Z",
       "spec": {
         "crossplane": {
           "compositionRef": {
@@ -477,8 +477,8 @@
         "size": "small"
       },
       "status": {
-        "cloudId": "vm-a6d346e21af4",
-        "ip": "10.40.1.10",
+        "cloudId": "vm-086939519526",
+        "ip": "10.40.0.10",
         "state": "running"
       },
       "composed": [
