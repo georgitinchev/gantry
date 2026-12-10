@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-09T17:02:25Z",
+  "generatedAt": "2026-12-10T18:32:18Z",
   "commit": "e04f42e4063391742f9daf31b8c0088e8388ef5f",
-  "runUrl": "https://github.com/georgitinchev/gantry/actions/runs/48354529447",
-  "bootstrapSeconds": 100,
+  "runUrl": "https://github.com/georgitinchev/gantry/actions/runs/48615519056",
+  "bootstrapSeconds": 81,
   "versions": {
     "kubernetes": "v1.37.0",
     "crossplane": "2.4.3",
@@ -83,7 +83,7 @@
       "name": "Git commit to a request goes live",
       "alert": null,
       "status": "pass",
-      "seconds": 10,
+      "seconds": 35,
       "note": "Argo CD synced it and Crossplane opened search-dev to the gateway"
     },
     {
@@ -94,31 +94,31 @@
       "note": "provider retried through 3 injected 503s"
     },
     {
-      "name": "Exhausted pod quota raises an alert",
-      "alert": "GantryTenantQuotaNearLimit",
-      "status": "pass",
-      "seconds": 76,
-      "note": "firing"
-    },
-    {
       "name": "Crash-looping container raises an alert",
       "alert": "GantryTenantPodCrashLooping",
       "status": "pass",
-      "seconds": 92,
+      "seconds": 82,
+      "note": "firing"
+    },
+    {
+      "name": "Exhausted pod quota raises an alert",
+      "alert": "GantryTenantQuotaNearLimit",
+      "status": "pass",
+      "seconds": 81,
       "note": "firing"
     },
     {
       "name": "Database blocked by quota raises an alert",
       "alert": "GantryCompositeNotReady",
       "status": "pass",
-      "seconds": 142,
+      "seconds": 141,
       "note": "firing"
     },
     {
       "name": "Blocked database recovers once quota frees up",
       "alert": null,
       "status": "pass",
-      "seconds": 66,
+      "seconds": 61,
       "note": "became Ready without intervention"
     }
   ],
@@ -127,31 +127,31 @@
       "name": "gantry",
       "sync": "Synced",
       "health": "Healthy",
-      "revision": "4eb4ef6"
+      "revision": "d870b34"
     },
     {
       "name": "platform-apis",
       "sync": "Synced",
       "health": "Healthy",
-      "revision": "4eb4ef6"
+      "revision": "d870b34"
     },
     {
       "name": "policies",
       "sync": "Synced",
       "health": "Healthy",
-      "revision": "4eb4ef6"
+      "revision": "d870b34"
     },
     {
       "name": "tenant-checkout",
       "sync": "Synced",
       "health": "Healthy",
-      "revision": "4eb4ef6"
+      "revision": "d870b34"
     },
     {
       "name": "tenant-search",
       "sync": "Synced",
       "health": "Healthy",
-      "revision": "4eb4ef6"
+      "revision": "d870b34"
     }
   ],
   "resources": [
@@ -161,7 +161,7 @@
       "namespace": null,
       "ready": true,
       "synced": true,
-      "created": "2026-12-09T16:56:22Z",
+      "created": "2026-12-10T18:26:41Z",
       "spec": {
         "crossplane": {
           "compositionRef": {
@@ -290,7 +290,7 @@
       "namespace": null,
       "ready": true,
       "synced": true,
-      "created": "2026-12-09T16:56:22Z",
+      "created": "2026-12-10T18:26:41Z",
       "spec": {
         "crossplane": {
           "compositionRef": {
@@ -406,7 +406,7 @@
       "namespace": "checkout-dev",
       "ready": true,
       "synced": true,
-      "created": "2026-12-09T16:57:22Z",
+      "created": "2026-12-10T18:27:01Z",
       "spec": {
         "crossplane": {
           "compositionRef": {
@@ -456,7 +456,7 @@
       "namespace": "checkout-dev",
       "ready": true,
       "synced": true,
-      "created": "2026-12-09T16:57:22Z",
+      "created": "2026-12-10T18:27:01Z",
       "spec": {
         "crossplane": {
           "compositionRef": {
@@ -477,7 +477,7 @@
         "size": "small"
       },
       "status": {
-        "cloudId": "vm-3568402a1b12",
+        "cloudId": "vm-161562075a10",
         "ip": "10.40.1.10",
         "state": "running"
       },
