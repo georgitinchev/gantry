@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-28T11:49:42Z",
+  "generatedAt": "2026-12-29T11:18:53Z",
   "commit": "e04f42e4063391742f9daf31b8c0088e8388ef5f",
-  "runUrl": "https://github.com/georgitinchev/gantry/actions/runs/52287243262",
-  "bootstrapSeconds": 96,
+  "runUrl": "https://github.com/georgitinchev/gantry/actions/runs/52507638325",
+  "bootstrapSeconds": 97,
   "versions": {
     "kubernetes": "v1.37.0",
     "crossplane": "2.4.3",
@@ -69,21 +69,21 @@
       "name": "Deleted default-deny NetworkPolicy is restored",
       "alert": null,
       "status": "pass",
-      "seconds": 1,
+      "seconds": 0,
       "note": "Crossplane re-created it"
     },
     {
       "name": "Manual edit to a request is reverted from Git",
       "alert": null,
       "status": "pass",
-      "seconds": 5,
+      "seconds": 6,
       "note": "Argo CD self-heal restored exposure=public"
     },
     {
       "name": "Git commit to a request goes live",
       "alert": null,
       "status": "pass",
-      "seconds": 25,
+      "seconds": 35,
       "note": "Argo CD synced it and Crossplane opened search-dev to the gateway"
     },
     {
@@ -94,31 +94,31 @@
       "note": "provider retried through 3 injected 503s"
     },
     {
-      "name": "Crash-looping container raises an alert",
-      "alert": "GantryTenantPodCrashLooping",
-      "status": "pass",
-      "seconds": 107,
-      "note": "firing"
-    },
-    {
       "name": "Exhausted pod quota raises an alert",
       "alert": "GantryTenantQuotaNearLimit",
       "status": "pass",
-      "seconds": 107,
+      "seconds": 71,
+      "note": "firing"
+    },
+    {
+      "name": "Crash-looping container raises an alert",
+      "alert": "GantryTenantPodCrashLooping",
+      "status": "pass",
+      "seconds": 97,
       "note": "firing"
     },
     {
       "name": "Database blocked by quota raises an alert",
       "alert": "GantryCompositeNotReady",
       "status": "pass",
-      "seconds": 173,
+      "seconds": 132,
       "note": "firing"
     },
     {
       "name": "Blocked database recovers once quota frees up",
       "alert": null,
       "status": "pass",
-      "seconds": 36,
+      "seconds": 77,
       "note": "became Ready without intervention"
     }
   ],
@@ -127,31 +127,31 @@
       "name": "gantry",
       "sync": "Synced",
       "health": "Healthy",
-      "revision": "546a79e"
+      "revision": "f067758"
     },
     {
       "name": "platform-apis",
       "sync": "Synced",
       "health": "Healthy",
-      "revision": "546a79e"
+      "revision": "f067758"
     },
     {
       "name": "policies",
       "sync": "Synced",
       "health": "Healthy",
-      "revision": "546a79e"
+      "revision": "f067758"
     },
     {
       "name": "tenant-checkout",
       "sync": "Synced",
       "health": "Healthy",
-      "revision": "546a79e"
+      "revision": "f067758"
     },
     {
       "name": "tenant-search",
       "sync": "Synced",
       "health": "Healthy",
-      "revision": "546a79e"
+      "revision": "f067758"
     }
   ],
   "resources": [
@@ -161,7 +161,7 @@
       "namespace": null,
       "ready": true,
       "synced": true,
-      "created": "2026-12-28T11:44:01Z",
+      "created": "2026-12-29T11:13:05Z",
       "spec": {
         "crossplane": {
           "compositionRef": {
@@ -290,7 +290,7 @@
       "namespace": null,
       "ready": true,
       "synced": true,
-      "created": "2026-12-28T11:44:01Z",
+      "created": "2026-12-29T11:13:05Z",
       "spec": {
         "crossplane": {
           "compositionRef": {
@@ -406,7 +406,7 @@
       "namespace": "checkout-dev",
       "ready": true,
       "synced": true,
-      "created": "2026-12-28T11:44:21Z",
+      "created": "2026-12-29T11:13:25Z",
       "spec": {
         "crossplane": {
           "compositionRef": {
@@ -456,7 +456,7 @@
       "namespace": "checkout-dev",
       "ready": true,
       "synced": true,
-      "created": "2026-12-28T11:44:21Z",
+      "created": "2026-12-29T11:13:25Z",
       "spec": {
         "crossplane": {
           "compositionRef": {
@@ -477,7 +477,7 @@
         "size": "small"
       },
       "status": {
-        "cloudId": "vm-9e25251ef6a9",
+        "cloudId": "vm-cd4c44289546",
         "ip": "10.40.1.10",
         "state": "running"
       },
